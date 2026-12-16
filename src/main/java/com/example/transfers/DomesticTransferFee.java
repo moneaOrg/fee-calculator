@@ -9,14 +9,14 @@ public final class DomesticTransferFee {
     private static final int FREE_TRANSFERS_PER_MONTH = 10;
     private static final Money FEE = Money.sek("2");
 
-    private final TransferLog log;
+    private final TransferLog transfers;
 
-    public DomesticTransferFee(TransferLog log) {
-        this.log = log;
+    public DomesticTransferFee(TransferLog transfers) {
+        this.transfers = transfers;
     }
 
     public Money charge(DomesticTransfer transfer) {
-        log.record(transfer);
+        transfers.add(transfer);
         return isFree(transfer) ? Money.zero(Money.SEK) : FEE;
     }
 
@@ -25,7 +25,7 @@ public final class DomesticTransferFee {
     }
 
     private boolean hasFreeTransfersLeft(DomesticTransfer transfer) {
-        int earlierThisMonth = log.countInMonth(transfer.customerId(), YearMonth.from(transfer.date()));
+        int earlierThisMonth = transfers.countInMonth(transfer.customerId(), YearMonth.from(transfer.date()));
         return earlierThisMonth < FREE_TRANSFERS_PER_MONTH;
     }
 }

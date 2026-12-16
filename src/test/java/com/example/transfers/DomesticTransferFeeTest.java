@@ -13,8 +13,8 @@ class DomesticTransferFeeTest {
     private static final LocalDate MARCH_20 = LocalDate.of(2026, 3, 20);
     private static final LocalDate APRIL_1 = LocalDate.of(2026, 4, 1);
 
-    private final InMemoryTransferLog log = new InMemoryTransferLog();
-    private final DomesticTransferFee fee = new DomesticTransferFee(log);
+    private final InMemoryTransferLog transfers = new InMemoryTransferLog();
+    private final DomesticTransferFee fee = new DomesticTransferFee(transfers);
 
     @Test
     void firstTransferOfTheMonthIsFree() {
@@ -70,7 +70,7 @@ class DomesticTransferFeeTest {
 
     private void recordEarlierTransfers(int count, String customerId, Plan plan, LocalDate date) {
         for (int i = 0; i < count; i++) {
-            log.record(transfer(customerId, plan, date));
+            transfers.add(transfer(customerId, plan, date));
         }
     }
 
