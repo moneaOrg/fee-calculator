@@ -9,7 +9,7 @@ class InMemoryTransferLog implements TransferLog {
     private final List<DomesticTransfer> transfers = new ArrayList<>();
 
     @Override
-    public void record(DomesticTransfer transfer) {
+    public void add(DomesticTransfer transfer) {
         transfers.add(transfer);
     }
 

@@ -4,7 +4,7 @@ import java.time.YearMonth;
 
 public interface TransferLog {
 
-    void record(DomesticTransfer transfer);
+    void add(DomesticTransfer transfer);
 
     int countInMonth(String customerId, YearMonth month);
 }
