@@ -36,6 +36,6 @@ public final class MonthlyStatement {
     public Money total() {
         return lines.stream()
                 .map(StatementLine::amount)
-                .reduce(Money.zero(Money.SEK), Money::plus);
+                .reduce(Money.zero(), Money::plus);
     }
 }

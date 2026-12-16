@@ -17,7 +17,7 @@ public final class DomesticTransferFee {
 
     public Money charge(DomesticTransfer transfer) {
         transfers.add(transfer);
-        return isFree(transfer) ? Money.zero(Money.SEK) : FEE;
+        return isFree(transfer) ? Money.zero() : FEE;
     }
 
     private boolean isFree(DomesticTransfer transfer) {
