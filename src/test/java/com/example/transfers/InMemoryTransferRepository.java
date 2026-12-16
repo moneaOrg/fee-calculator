@@ -4,7 +4,7 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
-class InMemoryTransferLog implements TransferLog {
+class InMemoryTransferRepository implements TransferRepository {
 
     private final List<DomesticTransfer> transfers = new ArrayList<>();
 

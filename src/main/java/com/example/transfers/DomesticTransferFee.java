@@ -9,9 +9,9 @@ public final class DomesticTransferFee {
     private static final int FREE_TRANSFERS_PER_MONTH = 10;
     private static final Money FEE = Money.sek("2");
 
-    private final TransferLog transfers;
+    private final TransferRepository transfers;
 
-    public DomesticTransferFee(TransferLog transfers) {
+    public DomesticTransferFee(TransferRepository transfers) {
         this.transfers = transfers;
     }
 

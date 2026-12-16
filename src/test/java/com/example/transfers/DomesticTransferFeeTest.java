@@ -13,7 +13,7 @@ class DomesticTransferFeeTest {
     private static final LocalDate MARCH_20 = LocalDate.of(2026, 3, 20);
     private static final LocalDate APRIL_1 = LocalDate.of(2026, 4, 1);
 
-    private final InMemoryTransferLog transfers = new InMemoryTransferLog();
+    private final InMemoryTransferRepository transfers = new InMemoryTransferRepository();
     private final DomesticTransferFee fee = new DomesticTransferFee(transfers);
 
     @Test
