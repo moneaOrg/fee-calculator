@@ -6,7 +6,7 @@ The code has three parts:
 
 - `com.example.fees`: the fee calculation. It is older code.
 - `com.example.money` and `com.example.statement`: newer code for amounts and monthly fee statements.
-- `com.example.transfers`: newer code that charges domestic transfers. Domestic transfers are charged here today; the domestic transfer code in `com.example.fees` is no longer used and will be removed. The transfer log is a database in production; the tests use an in-memory version.
+- `com.example.transfers`: newer code that charges domestic transfers. Domestic transfers are charged here today; the domestic transfer code in `com.example.fees` is no longer used and will be removed. The transfer repository is a database in production; the tests use an in-memory version.
 
 ## Getting started
 
